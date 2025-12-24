@@ -1,4 +1,14 @@
-exports.createResult = (err, data) => {
-  if (err) return { success: false, error: err };
-  return { success: true, data };
-};
+function createResult(error,data){
+    const result={}
+    if(data){
+        result.status="sucess"
+        result.data=data
+    }
+    else{
+        result.status="error"
+        result.error=error
+    }
+    return result
+}
+
+module.exports={createResult}

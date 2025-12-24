@@ -1,21 +1,21 @@
-const express = require('express');
-const adminRouter = require('./routes/admin');
-const commonRouter = require('./routes/common_api');
-const videoRouter = require('./routes/video');
-const courseRouter = require('./routes/course_api');
-const studentRoutes = require("./routes/student");
+const express=require("express")
+const app=express()
+const videoRouter=require("./routes/videos")
+const {authUser,isAdmin}=require("./utils/auth")
+const studentRouter=require("./routes/students")
+const courseRouter=require("./routes/courses")
+const commonRouter=require("./routes/common")
 
-const app = express();
-app.use(express.json());
+//middlewares
+app.use(express.json())
+app.use(authUser)
 
-// Routes
-app.use('/video', videoRouter);
-app.use('/admin', adminRouter);
-app.use('/auth', commonRouter);
-app.use('/courses', courseRouter);
-app.use('/student', studentRoutes);
+app.use("/courses",courseRouter)
+app.use("/common",commonRouter)
+app.use("/students",studentRouter)
+app.use("/videos",videoRouter)
 
-// Start server
-app.listen(4000, 'localhost', () => {
-  console.log("Server is listening at port 4000");
-});
+
+app.listen(4000,'10.49.246.108',()=>{
+    console.log("Server started at port 4000")
+})
